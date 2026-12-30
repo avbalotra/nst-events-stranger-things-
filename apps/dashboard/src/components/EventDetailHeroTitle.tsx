@@ -44,11 +44,11 @@ export function EventDetailHeroTitle({
 
   return (
     <div ref={ref} className="will-change-[transform,opacity]">
-      <h1 className="mt-5 max-w-4xl font-display text-4xl sm:text-5xl lg:text-[4.25rem] font-extrabold leading-[1.04] tracking-[0.02em] text-[#F5F3EF] drop-shadow-[0_12px_36px_rgba(0,0,0,0.6)]">
+      <h1 className="st-heading-glow mt-5 max-w-4xl text-4xl sm:text-5xl lg:text-[4.25rem] font-extrabold leading-[1.04] text-[#F5F0F0]">
         {title}
       </h1>
 
-      <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-white/75">
+      <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#A5A0A3]">
         {tagline}
       </p>
     </div>

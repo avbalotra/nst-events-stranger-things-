@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { EventArtwork } from "./EventArtwork";
 import { useRegistration } from "./RegistrationContext";
+import { TendrilAccent } from "./TendrilAccent";
 
 interface HighlightItem {
   title: string;
@@ -204,7 +205,9 @@ function RichCategoryCard({
   onPassClick: () => void;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-[32px] border border-white/[0.15] bg-white/[0.06] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_20px_50px_rgba(0,0,0,0.45)]">
+    <div className="st-card relative overflow-hidden rounded-[32px]">
+      <TendrilAccent position="bottom-right" className="opacity-28" />
+
       {/* Faint drifting crimson ambient glow inside the card */}
       <div
         aria-hidden="true"
@@ -221,23 +224,23 @@ function RichCategoryCard({
         {/* Soft gradient seam into dark card body */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0D0A12] via-[#0D0A12]/35 to-black/25"
+          className="absolute inset-0 bg-gradient-to-t from-[#111014] via-[#111014]/38 to-black/30"
         />
 
         {/* Category stat pill */}
         <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#F5F3EF] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
-            <span className="animate-hawkins-dot h-1.5 w-1.5 rounded-full bg-[#E50914] shadow-[0_0_8px_rgba(229,9,20,0.9)]" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#40141B] bg-[#080808]/78 px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#F5F0F0] shadow-[inset_0_1px_0_rgba(245,240,240,0.08)]">
+            <span className="animate-hawkins-dot h-1.5 w-1.5 rounded-full bg-[#FF3030] shadow-[0_0_8px_rgba(255,48,48,0.95)]" />
             {row.statPill}
           </span>
-          <span className="font-mono text-[11px] tracking-[0.22em] text-white/55">
+          <span className="font-mono text-[11px] tracking-[0.22em] text-[#A5A0A3]">
             {row.index}
           </span>
         </div>
 
         {/* Clean Title Overlay */}
         <div className="absolute inset-x-6 bottom-4">
-          <h3 className="font-display text-2xl sm:text-[1.85rem] font-bold tracking-[0.01em] text-[#F5F3EF]">
+          <h3 className="st-heading-glow text-2xl sm:text-[1.85rem] font-bold text-[#F5F0F0]">
             {row.title}
           </h3>
         </div>
@@ -245,12 +248,12 @@ function RichCategoryCard({
 
       {/* Body: Plain-English Description + Highlighted Events/Perks + Action Pill */}
       <div className="relative z-10 px-6 pb-6 pt-3">
-        <p className="text-sm leading-relaxed text-white/70">
+        <p className="text-sm leading-relaxed text-[#A5A0A3]">
           {row.description}
         </p>
 
         {/* Highlighted Events / Perks Mini-Rows */}
-        <ul className="mt-5 divide-y divide-white/10 border-y border-white/10">
+        <ul className="mt-5 divide-y divide-[#40141B] border-y border-[#40141B]">
           {row.highlights.map((item) => (
             <li
               key={item.title}
@@ -261,22 +264,22 @@ function RichCategoryCard({
                   aria-hidden="true"
                   className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
                     item.live
-                      ? "bg-[#E50914] shadow-[0_0_8px_rgba(229,9,20,0.85)]"
-                      : "bg-white/35"
+                      ? "bg-[#FF3030] shadow-[0_0_8px_rgba(255,48,48,0.9)]"
+                      : "bg-[#A5A0A3]/45"
                   }`}
                 />
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#F5F3EF]">
+                  <p className="text-sm font-medium text-[#F5F0F0]">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-white/55 leading-snug">
+                  <p className="mt-0.5 text-xs text-[#A5A0A3] leading-snug">
                     {item.detail}
                   </p>
                 </div>
               </div>
 
               {item.badge && (
-                <span className="shrink-0 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#FF5A63] pt-0.5">
+                <span className="st-stat-glow shrink-0 font-mono text-[11px] font-semibold tracking-[0.06em] pt-0.5">
                   {item.badge}
                 </span>
               )}
@@ -298,7 +301,7 @@ function RichCategoryCard({
           ) : (
             <Link
               href={row.href ?? "/events"}
-              className="btn-editorial-primary hover-arrow-group w-full min-h-[46px] gap-2 rounded-full px-6 font-mono text-[11px] font-semibold tracking-[0.2em] uppercase"
+              className="btn-crimson-solid hover-arrow-group w-full min-h-[46px] gap-2 rounded-full px-6 font-mono text-[11px] font-semibold tracking-[0.2em] uppercase"
             >
               <span className="relative z-10">{row.ctaLabel}</span>
               <ArrowRight className="hover-arrow-target relative z-10 h-3.5 w-3.5" />
@@ -340,7 +343,7 @@ export function CategoryRowsSection() {
       className="relative scroll-mt-28 overflow-x-clip py-24 sm:py-32"
       style={{
         background:
-          "linear-gradient(180deg, #101016 0%, #17121E 48%, #120D14 100%)",
+          "linear-gradient(180deg, #080808 0%, #111014 48%, #210B13 100%)",
       }}
     >
       {/* Drifting ambient glow orbs bleeding subtly across the open canvas */}
@@ -349,7 +352,7 @@ export function CategoryRowsSection() {
         className="animate-orb-b pointer-events-none absolute right-[8%] top-[36%] h-[460px] w-[560px] rounded-full blur-[120px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(229, 9, 20, 0.22) 0%, rgba(155, 22, 42, 0.16) 50%, transparent 76%)",
+            "radial-gradient(circle, rgba(229, 9, 20, 0.22) 0%, rgba(178, 7, 16, 0.16) 50%, transparent 76%)",
         }}
       />
       <div
@@ -357,26 +360,26 @@ export function CategoryRowsSection() {
         className="animate-orb-a pointer-events-none absolute left-[4%] bottom-[16%] h-[360px] w-[420px] rounded-full blur-[120px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(88, 70, 140, 0.16) 0%, transparent 72%)",
+            "radial-gradient(circle, rgba(64, 20, 27, 0.36) 0%, transparent 72%)",
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-14 sm:mb-20">
-          <p className="inline-flex items-center rounded-full border border-white/20 bg-white/[0.08] px-4 py-1.5 backdrop-blur-xl font-mono text-[10px] tracking-[0.24em] uppercase text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+          <p className="inline-flex items-center rounded-full border border-[#40141B] bg-[#111014]/80 px-4 py-1.5 backdrop-blur-xl font-mono text-[10px] tracking-[0.24em] uppercase text-[#A5A0A3] shadow-[inset_0_1px_0_rgba(245,240,240,0.08)]">
             PROGRAMMING // 365 DAYS
           </p>
           <h2
             id="categories-heading"
-            className="mt-5 text-[clamp(2.1rem,4.6vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#F5F3EF]"
+            className="st-heading-glow mt-5 text-[clamp(2.1rem,4.5vw,3.75rem)] font-bold leading-[1.08] text-[#F5F0F0]"
           >
-            What happens all year
+            What happens <span className="st-crimson-word">all year</span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 lg:items-start">
           {/* Left: Open Canvas Editorial Hairline Rows (Mobile expands rich card inline) */}
-          <div className="lg:col-span-7 border-t border-white/10">
+          <div className="lg:col-span-7 border-t border-[#40141B]">
             {CATEGORY_ROWS.map((row) => {
               const isActive = row.id === activeId;
 
@@ -384,7 +387,7 @@ export function CategoryRowsSection() {
                 <div
                   key={row.id}
                   id={row.anchorId}
-                  className="relative scroll-mt-28 border-b border-white/10"
+                  className="relative scroll-mt-28 border-b border-[#40141B]"
                 >
                   <button
                     type="button"
@@ -397,7 +400,7 @@ export function CategoryRowsSection() {
                     <div className="flex items-baseline gap-5 sm:gap-7 min-w-0">
                       <span
                         className={`font-mono text-xs tracking-[0.2em] shrink-0 transition-colors duration-300 ${
-                          isActive ? "text-[#F5F3EF]/85" : "text-white/35"
+                          isActive ? "text-[#FF3030]" : "text-[#A5A0A3]/60"
                         }`}
                       >
                         {row.index}
@@ -405,10 +408,10 @@ export function CategoryRowsSection() {
 
                       <div className="min-w-0">
                         <h3
-                          className={`text-2xl sm:text-4xl font-medium tracking-[-0.03em] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          className={`font-display text-2xl sm:text-3xl md:text-[2.15rem] font-bold tracking-[0.015em] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isActive
-                              ? "text-[#FFFFFF] lg:translate-x-[10px]"
-                              : "text-[#F5F3EF]/72 translate-x-0"
+                              ? "text-[#F5F0F0] lg:translate-x-[10px] [text-shadow:0_0_20px_rgba(229,9,20,0.42)]"
+                              : "text-[#F5F0F0]/72 translate-x-0"
                           }`}
                         >
                           {row.title}
@@ -416,8 +419,8 @@ export function CategoryRowsSection() {
                         <p
                           className={`mt-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isActive
-                              ? "text-white/75 lg:translate-x-[10px]"
-                              : "text-white/40 translate-x-0"
+                              ? "text-[#F5F0F0]/80 lg:translate-x-[10px]"
+                              : "text-[#A5A0A3]/65 translate-x-0"
                           }`}
                         >
                           {row.subtitle}
@@ -428,13 +431,13 @@ export function CategoryRowsSection() {
                     <span
                       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                         isActive
-                          ? "border-red-500/60 bg-red-500/20 text-white shadow-[0_0_24px_rgba(229,9,20,0.35)]"
-                          : "border-white/15 bg-transparent text-white/45"
+                          ? "border-[#E50914] bg-[#E50914]/22 text-[#F5F0F0] shadow-[0_0_24px_rgba(229,9,20,0.45)]"
+                          : "border-[#40141B] bg-[#111014]/60 text-[#A5A0A3]"
                       }`}
                     >
                       <ArrowRight
                         className={`h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isActive ? "-rotate-45 text-white" : "rotate-0"
+                          isActive ? "-rotate-45 text-[#FF3030]" : "rotate-0"
                         }`}
                       />
                     </span>

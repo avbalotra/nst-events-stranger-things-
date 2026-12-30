@@ -54,54 +54,62 @@ export function RegistrationModal() {
         if (e.target === e.currentTarget) closeRegistration();
       }}
     >
-      <div className="relative w-full max-w-lg rounded-3xl glass-card text-[#F5F3EF] overflow-hidden">
-        <div className="h-[2px] w-full bg-[#B8101A]" aria-hidden="true" />
+      <div className="relative w-full max-w-lg rounded-3xl glass-card text-[#F5F0F0] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.85),0_0_48px_rgba(229,9,20,0.22)]">
+        <div
+          className="h-[2px] w-full"
+          style={{
+            background:
+              "linear-gradient(90deg, #B20710 0%, #E50914 35%, #FF3030 50%, #E50914 65%, #B20710 100%)",
+            boxShadow: "0 0 14px rgba(255, 48, 48, 0.8)",
+          }}
+          aria-hidden="true"
+        />
 
         <button
           type="button"
           onClick={closeRegistration}
           aria-label="Close registration modal"
-          className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/80 hover-square-btn cursor-pointer"
+          className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#40141B] bg-[#080808]/80 text-[#F5F0F0] hover-square-btn cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="p-6 sm:p-8">
-          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-white/50">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#FF3030]">
             {selection.type === "pass"
               ? "SEASON PASS // CHECKOUT"
               : "NST EVENTS // REGISTRATION"}
           </p>
           <h2
             id="registration-modal-title"
-            className="mt-2 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#F5F3EF]"
+            className="st-heading-glow mt-2 text-2xl sm:text-3xl font-bold text-[#F5F0F0]"
           >
             {submittedRef ? "Entry Logged" : "Reserve Your Spot"}
           </h2>
 
           {submittedRef ? (
             <div className="mt-6 space-y-5">
-              <div className="rounded-2xl border border-[#22D3EE]/35 bg-[#22D3EE]/10 p-4 flex items-start gap-3">
-                <CheckCircle2 className="h-5 w-5 text-[#22D3EE] shrink-0 mt-0.5" />
+              <div className="rounded-2xl border border-[#E50914]/55 bg-[#210B13]/80 p-4 flex items-start gap-3 shadow-[0_0_24px_rgba(229,9,20,0.18)]">
+                <CheckCircle2 className="h-5 w-5 text-[#FF3030] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#22D3EE]">
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#FF3030]">
                     CONFIRMATION // {submittedRef}
                   </p>
-                  <p className="text-sm text-white/85 leading-relaxed">
+                  <p className="text-sm text-[#F5F0F0]/88 leading-relaxed">
                     Registration preview saved for{" "}
-                    <span className="font-semibold text-white">{name}</span> ({track}).
+                    <span className="font-semibold text-[#F5F0F0]">{name}</span> ({track}).
                     Official campus dispatch confirmation is sent to{" "}
-                    <span className="font-mono text-xs text-white">{email}</span>.
+                    <span className="font-mono text-xs text-[#F5F0F0]">{email}</span>.
                   </p>
                 </div>
               </div>
-              <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/55">
+              <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#A5A0A3]">
                 DEMO MODE — NO PAYMENT OR EXTERNAL DATA TRANSMITTED.
               </p>
               <button
                 type="button"
                 onClick={closeRegistration}
-                className="btn-editorial-primary w-full min-h-[48px] rounded-full px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase cursor-pointer"
+                className="btn-crimson-solid w-full min-h-[48px] rounded-full px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase cursor-pointer"
               >
                 <span className="relative z-10">DONE</span>
               </button>
@@ -111,7 +119,7 @@ export function RegistrationModal() {
               <div>
                 <label
                   htmlFor="reg-track"
-                  className="block font-mono text-[11px] tracking-[0.18em] uppercase text-white/75 mb-1.5"
+                  className="block font-mono text-[11px] tracking-[0.18em] uppercase text-[#A5A0A3] mb-1.5"
                 >
                   Program / Pass
                 </label>
@@ -119,7 +127,7 @@ export function RegistrationModal() {
                   id="reg-track"
                   value={track}
                   onChange={(e) => setTrack(e.target.value)}
-                  className="w-full rounded-2xl border border-white/15 bg-[#060606]/80 px-4 py-2.5 text-sm text-[#F5F3EF] focus:border-white/50"
+                  className="w-full rounded-2xl border border-[#40141B] bg-[#080808] px-4 py-2.5 text-sm text-[#F5F0F0] focus:border-[#E50914]"
                 >
                   <option value="NST Events 2027 — Pune Campus">
                     NST Events 2027 — General Registration
@@ -138,7 +146,7 @@ export function RegistrationModal() {
               <div>
                 <label
                   htmlFor="reg-name"
-                  className="block font-mono text-[11px] tracking-[0.18em] uppercase text-white/75 mb-1.5"
+                  className="block font-mono text-[11px] tracking-[0.18em] uppercase text-[#A5A0A3] mb-1.5"
                 >
                   Full Name
                 </label>
@@ -150,7 +158,7 @@ export function RegistrationModal() {
                   placeholder="Aarav Sharma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-2xl border border-white/15 bg-[#060606]/80 px-4 py-2.5 text-sm text-[#F5F3EF] placeholder:text-white/32 focus:border-white/50"
+                  className="w-full rounded-2xl border border-[#40141B] bg-[#080808] px-4 py-2.5 text-sm text-[#F5F0F0] placeholder:text-[#A5A0A3]/55 focus:border-[#E50914]"
                 />
               </div>
 
@@ -158,7 +166,7 @@ export function RegistrationModal() {
                 <div>
                   <label
                     htmlFor="reg-email"
-                    className="block font-mono text-[11px] tracking-[0.18em] uppercase text-white/75 mb-1.5"
+                    className="block font-mono text-[11px] tracking-[0.18em] uppercase text-[#A5A0A3] mb-1.5"
                   >
                     Campus Email
                   </label>
@@ -169,13 +177,13 @@ export function RegistrationModal() {
                     placeholder="you@nst.edu.in"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-2xl border border-white/15 bg-[#060606]/80 px-4 py-2.5 text-sm text-[#F5F3EF] placeholder:text-white/32 focus:border-white/50"
+                    className="w-full rounded-2xl border border-[#40141B] bg-[#080808] px-4 py-2.5 text-sm text-[#F5F0F0] placeholder:text-[#A5A0A3]/55 focus:border-[#E50914]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="reg-id"
-                    className="block font-mono text-[11px] tracking-[0.18em] uppercase text-white/75 mb-1.5"
+                    className="block font-mono text-[11px] tracking-[0.18em] uppercase text-[#A5A0A3] mb-1.5"
                   >
                     Student ID
                   </label>
@@ -186,16 +194,16 @@ export function RegistrationModal() {
                     placeholder="NST-PNQ-2027"
                     value={studentId}
                     onChange={(e) => setStudentId(e.target.value)}
-                    className="w-full rounded-2xl border border-white/15 bg-[#060606]/80 px-4 py-2.5 text-sm font-mono text-[#F5F3EF] placeholder:text-white/32 focus:border-white/50"
+                    className="w-full rounded-2xl border border-[#40141B] bg-[#080808] px-4 py-2.5 text-sm font-mono text-[#F5F0F0] placeholder:text-[#A5A0A3]/55 focus:border-[#E50914]"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="btn-editorial-primary mt-2 w-full min-h-[48px] rounded-full px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase cursor-pointer"
+                className="btn-crimson-solid mt-2 w-full min-h-[48px] rounded-full px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase cursor-pointer"
               >
-                CONFIRM REGISTRATION
+                <span className="relative z-10">CONFIRM REGISTRATION</span>
               </button>
             </form>
           )}

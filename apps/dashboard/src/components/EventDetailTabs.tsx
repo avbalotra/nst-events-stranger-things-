@@ -89,12 +89,12 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
             ref={tabBarRef}
             role="tablist"
             aria-label="Event detail sections"
-            className="relative inline-flex min-w-full sm:min-w-0 items-center gap-1 rounded-full bg-[#120E18]/78 p-1.5 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_14px_40px_rgba(0,0,0,0.48)]"
+            className="relative inline-flex min-w-full sm:min-w-0 items-center gap-1 rounded-full border border-[#40141B] bg-[#0C0A0E]/88 p-1.5 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(245,240,240,0.08),0_14px_40px_rgba(0,0,0,0.62)]"
           >
             {/* Smooth GPU sliding crimson pill indicator */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full bg-gradient-to-r from-[#A80F18] via-[#E50914] to-[#C8121D] shadow-[0_0_20px_rgba(229,9,20,0.48),inset_0_1px_0_rgba(255,232,226,0.28)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full bg-gradient-to-r from-[#B20710] via-[#E50914] to-[#B20710] shadow-[0_0_22px_rgba(229,9,20,0.55),inset_0_1px_0_rgba(255,224,220,0.28)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 pillStyle.ready ? "opacity-100" : "opacity-0"
               }`}
               style={{
@@ -148,8 +148,8 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
                   key={idx}
                   className={
                     idx === 0
-                      ? "text-xl sm:text-[1.45rem] font-normal leading-[1.5] tracking-[-0.01em] text-[#F5F3EF] max-w-[58ch]"
-                      : "text-base sm:text-[17px] leading-[1.7] text-white/68 max-w-[62ch]"
+                      ? "text-xl sm:text-[1.45rem] font-normal leading-[1.5] tracking-[-0.01em] text-[#F5F0F0] max-w-[58ch]"
+                      : "text-base sm:text-[17px] leading-[1.7] text-[#A5A0A3] max-w-[62ch]"
                   }
                 >
                   {para}
@@ -158,7 +158,7 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
             </div>
 
             {/* Sleek open-canvas glowing crimson Format Timeline */}
-            <div className="border-t border-white/10 pt-10">
+            <div className="border-t border-[#40141B] pt-10">
               <p className="font-mono text-[10px] tracking-[0.26em] uppercase text-white/50">
                 FORMAT &amp; CHECKPOINTS
               </p>
@@ -231,13 +231,13 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
                 Rules
               </h2>
 
-              <ol className="mt-6 border-t border-white/10 divide-y divide-white/10">
+              <ol className="mt-6 border-t border-[#40141B] divide-y divide-[#40141B]">
                 {event.rules.map((rule, idx) => (
                   <li key={idx} className="flex items-start gap-5 py-5">
-                    <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#FF4852] pt-0.5 shrink-0">
+                    <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#FF3030] pt-0.5 shrink-0">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <p className="text-[15px] leading-relaxed text-[#E2E0DC]/86">
+                    <p className="text-[15px] leading-relaxed text-[#F5F0F0]/86">
                       {rule}
                     </p>
                   </li>
@@ -254,7 +254,7 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
                 Judging Criteria
               </h2>
 
-              <div className="mt-6 space-y-6 border-t border-white/10 pt-6">
+              <div className="mt-6 space-y-6 border-t border-[#40141B] pt-6">
                 {event.judgingCriteria.map((row, idx) => (
                   <div key={row.criterion}>
                     <div className="flex items-baseline justify-between gap-3">
@@ -291,7 +291,7 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
             role="tabpanel"
             aria-labelledby="tab-btn-leaderboard"
           >
-            <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-white/10">
+            <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#40141B]">
               <div>
                 <p className="font-mono text-[10px] tracking-[0.26em] uppercase text-[#FF4852]">
                   ARCHIVE RESULTS // SEASON 2027
@@ -305,7 +305,7 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
               </span>
             </div>
 
-            <div className="divide-y divide-white/10 border-b border-white/10">
+            <div className="divide-y divide-[#40141B] border-b border-[#40141B]">
               {event.leaderboard.map((row) => (
                 <div
                   key={row.rank}
@@ -343,7 +343,7 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
                     <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/55">
                       {row.status}
                     </span>
-                    <span className="font-mono text-base sm:text-lg font-semibold text-[#F5F3EF] tabular-nums">
+                    <span className="st-stat-glow font-mono text-base sm:text-lg font-bold tabular-nums">
                       {row.score}
                     </span>
                   </div>
@@ -370,16 +370,16 @@ export function EventDetailTabs({ event }: { event: CampusEvent }) {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 border-t border-white/10 pt-8">
+            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 border-t border-[#40141B] pt-8">
               {event.contacts.map((contact) => (
                 <div
                   key={contact.email}
-                  className="hover-contact-lift flex flex-col gap-5 pb-6 border-b border-white/10"
+                  className="hover-contact-lift flex flex-col gap-5 pb-6 border-b border-[#40141B]"
                 >
                   <div className="flex items-center gap-4">
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] backdrop-blur-xl font-mono text-xs font-semibold tracking-[0.16em] text-[#F5F3EF] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#40141B] bg-[#210B13]/85 backdrop-blur-xl font-mono text-xs font-semibold tracking-[0.16em] text-[#F5F0F0] shadow-[inset_0_1px_0_rgba(245,240,240,0.1)]"
                     >
                       {getInitials(contact.name)}
                     </span>

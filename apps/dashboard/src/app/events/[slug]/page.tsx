@@ -48,10 +48,10 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
   return (
     <div
-      className="relative min-h-screen overflow-x-clip text-[#F5F3EF]"
+      className="relative min-h-screen overflow-x-clip text-[#F5F0F0]"
       style={{
         background:
-          "linear-gradient(180deg, #0D0A12 0%, #120D16 48%, #0D0A12 100%)",
+          "linear-gradient(180deg, #080808 0%, #111014 48%, #080808 100%)",
       }}
     >
       {/* Ambient orbs, rising ash/embers & 35mm film grain */}
@@ -116,8 +116,8 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] opacity-38 lg:block"
         >
           <EventArtwork artworkKey={event.artworkKey} />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0D0A12] via-[#0D0A12]/65 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A12] via-transparent to-[#0D0A12]/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/68 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/60" />
         </div>
 
         {/* Breathing deep-crimson atmospheric glow behind hero headline */}
@@ -140,15 +140,15 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
           </Link>
 
           <div className="mt-8 flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] font-medium tracking-[0.22em] uppercase text-[#FF6B73]">
+            <span className="rounded-full border border-[#40141B] bg-[#210B13]/80 px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] font-medium tracking-[0.22em] uppercase text-[#FF3030]">
               {event.category} • {event.code}
             </span>
-            <span className="rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#F5F3EF]">
+            <span className="rounded-full border border-[#40141B] bg-[#111014]/85 px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#F5F0F0]">
               {event.mode}
             </span>
             {event.isLive && (
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#F5F3EF]">
-                <span className="animate-open-dot h-2 w-2 rounded-full bg-[#E50914] shadow-[0_0_10px_rgba(229,9,20,0.95)]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E50914]/50 bg-[#210B13]/85 px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#F5F0F0]">
+                <span className="animate-open-dot h-2 w-2 rounded-full bg-[#FF3030] shadow-[0_0_10px_rgba(255,48,48,0.95)]" />
                 REGISTRATION OPEN
               </span>
             )}

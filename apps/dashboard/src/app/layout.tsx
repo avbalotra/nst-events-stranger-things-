@@ -44,11 +44,11 @@ export default function RootLayout({
       lang="en"
       className={`${cinzel.variable} ${inter.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen bg-[#101016] text-[#F5F3EF] antialiased">
+      <body className="min-h-screen bg-[#080808] text-[#F5F0F0] antialiased">
         <RegistrationProvider>
           <AtmosphericOverlay />
           <Header />
-          <main>{children}</main>
+          <main className="relative z-10 animate-page-in">{children}</main>
           <Footer />
           <RegistrationModal />
         </RegistrationProvider>

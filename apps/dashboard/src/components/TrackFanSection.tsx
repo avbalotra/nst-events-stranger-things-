@@ -34,12 +34,12 @@ const TRACK_CARDS: TrackCardData[] = [
       "Overnight build sprints, AI lab sessions, and open-source shipping cohorts led by campus engineers.",
     href: "/events?category=CODE%20%26%20AI",
     bgClass:
-      "bg-[#EFECE4] border border-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_22px_52px_rgba(0,0,0,0.48)]",
-    textClass: "text-[#0B0B10]",
-    mutedClass: "text-[#3D3A34]",
-    badgeClass: "border-[#0B0B10]/15 bg-[#0B0B10]/[0.06] text-[#0B0B10]",
+      "bg-gradient-to-b from-[#171218] to-[#0E0C10] border border-[#40141B] shadow-[inset_0_1px_0_rgba(245,240,240,0.08),0_22px_52px_rgba(0,0,0,0.68)]",
+    textClass: "text-[#F5F0F0]",
+    mutedClass: "text-[#A5A0A3]",
+    badgeClass: "border-[#40141B] bg-[#210B13]/80 text-[#FF3030]",
     restFanClass: "md:-rotate-[2deg] md:translate-y-2 md:z-10",
-    underGlow: "radial-gradient(ellipse at center, rgba(239, 236, 228, 0.24) 0%, transparent 72%)",
+    underGlow: "radial-gradient(ellipse at center, rgba(178, 7, 16, 0.28) 0%, transparent 72%)",
     sliceOffset: "0%",
     floatDur: "5.8s",
     floatDelay: "0s",
@@ -52,10 +52,10 @@ const TRACK_CARDS: TrackCardData[] = [
       "Main-stage amphitheater concerts, live synth sets, battle of bands, and packed seasonal showcases.",
     href: "/events/afterhours-amplified",
     bgClass:
-      "bg-[#A80F18] border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_66px_rgba(0,0,0,0.58),0_0_46px_rgba(229,9,20,0.34)]",
-    textClass: "text-[#F5F3EF]",
-    mutedClass: "text-[#F5F3EF]/85",
-    badgeClass: "border-white/25 bg-white/14 text-[#F5F3EF]",
+      "bg-gradient-to-b from-[#450A14] via-[#210B13] to-[#11080B] border border-[#E50914]/65 shadow-[inset_0_1px_0_rgba(255,220,214,0.16),0_28px_68px_rgba(0,0,0,0.72),0_0_48px_rgba(229,9,20,0.34)]",
+    textClass: "text-[#F5F0F0]",
+    mutedClass: "text-[#F5F0F0]/80",
+    badgeClass: "border-[#FF3030]/45 bg-[#E50914]/22 text-[#F5F0F0]",
     restFanClass: "md:-translate-y-4 md:scale-[1.03] md:z-30",
     underGlow: "radial-gradient(ellipse at center, rgba(229, 9, 20, 0.56) 0%, transparent 72%)",
     sliceOffset: "-100%",
@@ -71,12 +71,12 @@ const TRACK_CARDS: TrackCardData[] = [
       "Floodlight basketball, campus cricket, pickleball brackets, and rapid weekend club throwdowns.",
     href: "/events/floodlight-streetball",
     bgClass:
-      "bg-[#1A171F]/65 backdrop-blur-2xl border border-white/[0.18] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_20px_50px_rgba(0,0,0,0.45)]",
-    textClass: "text-[#F5F3EF]",
-    mutedClass: "text-white/70",
-    badgeClass: "border-white/18 bg-white/[0.08] text-white/85",
+      "bg-gradient-to-b from-[#111014] to-[#080808] border border-[#40141B] shadow-[inset_0_1px_0_rgba(245,240,240,0.08),0_22px_52px_rgba(0,0,0,0.68)]",
+    textClass: "text-[#F5F0F0]",
+    mutedClass: "text-[#A5A0A3]",
+    badgeClass: "border-[#40141B] bg-[#210B13]/80 text-[#FF3030]",
     restFanClass: "md:rotate-[2deg] md:translate-y-2 md:z-20",
-    underGlow: "radial-gradient(ellipse at center, rgba(168, 15, 24, 0.3) 0%, transparent 72%)",
+    underGlow: "radial-gradient(ellipse at center, rgba(178, 7, 16, 0.3) 0%, transparent 72%)",
     sliceOffset: "-200%",
     floatDur: "7.0s",
     floatDelay: "-4.2s",
@@ -100,9 +100,9 @@ function SharedCrimsonSliceVisual({ offset }: { offset: string }) {
       >
         <defs>
           <linearGradient id="sliceMist" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#101016" stopOpacity="0.55" />
-            <stop offset="48%" stopColor="#b8101a" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#120d14" stopOpacity="0.92" />
+            <stop offset="0%" stopColor="#080808" stopOpacity="0.65" />
+            <stop offset="48%" stopColor="#B20710" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#210B13" stopOpacity="0.94" />
           </linearGradient>
         </defs>
         <path
@@ -265,29 +265,29 @@ export function TrackFanSection() {
       className="relative overflow-x-clip py-24 sm:py-32"
       style={{
         background:
-          "linear-gradient(180deg, #120D14 0%, #17121E 50%, #101016 100%)",
+          "linear-gradient(180deg, #210B13 0%, #111014 48%, #080808 100%)",
       }}
     >
       {/* Slowly breathing crimson radial glow behind the 3-card row */}
       <div
         aria-hidden="true"
-        className="animate-orb-a pointer-events-none absolute left-1/2 top-[58%] z-0 h-[440px] w-[860px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[110px]"
+        className="animate-orb-a pointer-events-none absolute left-1/2 top-[58%] z-0 h-[440px] w-[860px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px]"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(229, 9, 20, 0.28) 0%, rgba(168, 15, 24, 0.2) 48%, rgba(88, 70, 140, 0.14) 72%, transparent 86%)",
+            "radial-gradient(ellipse at center, rgba(229, 9, 20, 0.28) 0%, rgba(178, 7, 16, 0.2) 48%, rgba(33, 11, 19, 0.18) 72%, transparent 86%)",
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <div className="text-center mb-16 sm:mb-22">
-          <p className="inline-flex items-center rounded-full border border-white/20 bg-white/[0.08] px-4 py-1.5 backdrop-blur-xl font-mono text-[10px] tracking-[0.24em] uppercase text-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+          <p className="inline-flex items-center rounded-full border border-[#40141B] bg-[#111014]/80 px-4 py-1.5 backdrop-blur-xl font-mono text-[10px] tracking-[0.24em] uppercase text-[#A5A0A3] shadow-[inset_0_1px_0_rgba(245,240,240,0.08)]">
             CHOOSE YOUR TRACK
           </p>
           <h2
             id="tracks-heading"
-            className="mt-5 text-[clamp(2.1rem,4.8vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#F5F3EF]"
+            className="st-heading-glow mt-5 text-[clamp(2.1rem,4.6vw,3.75rem)] font-bold leading-[1.08] text-[#F5F0F0]"
           >
-            Where are you at NST?
+            Where are you at <span className="st-crimson-word">NST?</span>
           </h2>
         </div>
 
@@ -422,7 +422,7 @@ export function TrackFanSection() {
                       style={{ transform: "translateZ(36px)" }}
                     >
                       <h3
-                        className={`text-2xl sm:text-[1.75rem] font-medium leading-[1.15] tracking-[-0.025em] ${card.textClass}`}
+                        className={`font-display text-2xl sm:text-[1.65rem] font-bold leading-[1.16] tracking-[0.015em] ${card.textClass}`}
                       >
                         {card.title}
                       </h3>

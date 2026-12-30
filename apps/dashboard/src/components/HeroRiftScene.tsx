@@ -254,7 +254,7 @@ export function HeroRiftScene() {
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
       style={{
         background:
-          "radial-gradient(ellipse 84% 64% at 50% 62%, rgba(168, 15, 24, 0.34) 0%, rgba(44, 16, 28, 0.42) 42%, rgba(12, 11, 20, 0.96) 80%), linear-gradient(180deg, #090912 0%, #140b14 54%, #10080d 100%)",
+          "radial-gradient(ellipse 84% 64% at 50% 62%, rgba(178, 7, 16, 0.34) 0%, rgba(33, 11, 19, 0.52) 44%, rgba(8, 8, 8, 0.98) 82%), linear-gradient(180deg, #080808 0%, #14090e 54%, #080808 100%)",
       }}
     >
       {/* LAYER 1: Storm Clouds, Sheet-Lightning Ambient Flash & Jagged Branching Bolts */}
@@ -682,7 +682,7 @@ export function HeroRiftScene() {
           className="absolute inset-x-0 bottom-0 h-[20%]"
           style={{
             background:
-              "linear-gradient(180deg, transparent 0%, rgba(18, 12, 18, 0.72) 55%, #101016 100%)",
+              "linear-gradient(180deg, transparent 0%, rgba(17, 16, 20, 0.72) 55%, #080808 100%)",
           }}
         />
 
@@ -718,7 +718,7 @@ export function HeroRiftScene() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 84% 78% at 50% 48%, transparent 42%, rgba(8, 6, 10, 0.6) 100%)",
+            "radial-gradient(ellipse 84% 78% at 50% 48%, transparent 42%, rgba(8, 8, 8, 0.72) 100%)",
         }}
       />
     </div>

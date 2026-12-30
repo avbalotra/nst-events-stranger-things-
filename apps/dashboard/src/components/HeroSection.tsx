@@ -18,8 +18,8 @@ export function HeroSection() {
 
       {/* Centered Display Stack */}
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center text-center">
-        <p className="hero-enter hero-enter-delay-1 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-1.5 backdrop-blur-xl font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#F5F3EF]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]">
-          <span className="animate-open-dot h-1.5 w-1.5 rounded-full bg-[#E50914] shadow-[0_0_8px_rgba(229,9,20,0.85)]" />
+        <p className="hero-enter hero-enter-delay-1 inline-flex items-center gap-2 rounded-full border border-[#40141B] bg-[#111014]/80 px-4 py-1.5 backdrop-blur-xl font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#F5F0F0]/92 shadow-[inset_0_1px_0_rgba(245,240,240,0.12),0_0_24px_rgba(229,9,20,0.18)]">
+          <span className="animate-open-dot h-1.5 w-1.5 rounded-full bg-[#FF3030] shadow-[0_0_10px_rgba(255,48,48,0.95)]" />
           <span>NEWTON SCHOOL OF TECHNOLOGY • PUNE</span>
         </p>
 
@@ -41,14 +41,14 @@ export function HeroSection() {
             aria-hidden="true"
           >
             <span className="st-title-bar-flank flex-1" />
-            <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.32em] uppercase text-[#FF3B47] drop-shadow-[0_0_10px_rgba(229,9,20,0.6)]">
+            <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.32em] uppercase text-[#FF3030] drop-shadow-[0_0_12px_rgba(255,48,48,0.75)]">
               2027
             </span>
             <span className="st-title-bar-flank flex-1" />
           </div>
         </div>
 
-        <p className="hero-enter hero-enter-delay-3 mt-6 sm:mt-7 max-w-xl text-[15px] sm:text-[17px] leading-relaxed text-[#F5F3EF]/80 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+        <p className="hero-enter hero-enter-delay-3 mt-6 sm:mt-7 max-w-xl text-[15px] sm:text-[17px] leading-relaxed text-[#A5A0A3] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
           Year-round hackathons, cultural nights, sports, and campus stories
           built by students at Newton School of Technology, Pune Campus.
         </p>
@@ -57,7 +57,7 @@ export function HeroSection() {
           <button
             type="button"
             onClick={() => openRegistration()}
-            className="btn-editorial-primary w-full sm:w-auto min-w-[178px] min-h-[50px] rounded-full px-8 font-mono text-[11px] font-semibold tracking-[0.22em] uppercase cursor-pointer"
+            className="btn-crimson-solid w-full sm:w-auto min-w-[178px] min-h-[50px] rounded-full px-8 font-mono text-[11px] font-semibold tracking-[0.22em] uppercase cursor-pointer"
           >
             <span className="relative z-10">REGISTER</span>
           </button>

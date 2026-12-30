@@ -92,7 +92,7 @@ export function FeaturedEventsSection() {
       className="relative overflow-x-clip py-20 sm:py-28"
       style={{
         background:
-          "linear-gradient(180deg, #120D14 0%, #16111D 52%, #101016 100%)",
+          "linear-gradient(180deg, #210B13 0%, #111014 48%, #080808 100%)",
       }}
     >
       {/* Slow breathing deep-crimson fog drifting behind middle card zone */}
@@ -179,8 +179,8 @@ export function FeaturedEventsSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex items-center justify-between gap-4 mb-4">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] tracking-[0.24em] uppercase text-[#F5F3EF]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
-            <span className="animate-open-dot h-1.5 w-1.5 rounded-full bg-[#E50914] shadow-[0_0_8px_rgba(229,9,20,0.85)]" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#40141B] bg-[#111014]/82 px-3.5 py-1.5 backdrop-blur-xl font-mono text-[10px] tracking-[0.24em] uppercase text-[#F5F0F0]/88 shadow-[inset_0_1px_0_rgba(245,240,240,0.08)]">
+            <span className="animate-open-dot h-1.5 w-1.5 rounded-full bg-[#FF3030] shadow-[0_0_8px_rgba(255,48,48,0.95)]" />
             <span>SEASON 2027 // LINEUP</span>
           </p>
 
@@ -190,7 +190,7 @@ export function FeaturedEventsSection() {
                 type="button"
                 onClick={() => scrollTrack("prev")}
                 aria-label="Scroll featured events left"
-                className="hover-square-btn inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] backdrop-blur-xl text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] cursor-pointer"
+                className="hover-square-btn inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#40141B] bg-[#111014]/85 backdrop-blur-xl text-[#F5F0F0] cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -198,7 +198,7 @@ export function FeaturedEventsSection() {
                 type="button"
                 onClick={() => scrollTrack("next")}
                 aria-label="Scroll featured events right"
-                className="hover-square-btn inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] backdrop-blur-xl text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] cursor-pointer"
+                className="hover-square-btn inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#40141B] bg-[#111014]/85 backdrop-blur-xl text-[#F5F0F0] cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
@@ -220,14 +220,14 @@ export function FeaturedEventsSection() {
             className="pointer-events-none absolute inset-x-0 -bottom-2 h-8 rounded-full blur-2xl opacity-50"
             style={{
               background:
-                "linear-gradient(90deg, rgba(229, 9, 20, 0.55) 0%, rgba(168, 15, 24, 0.35) 60%, transparent 100%)",
+                "linear-gradient(90deg, rgba(229, 9, 20, 0.55) 0%, rgba(178, 7, 16, 0.35) 60%, transparent 100%)",
             }}
           />
           <h2
             id="featured-events-heading"
-            className="relative z-10 text-[clamp(2.5rem,6.4vw,5.4rem)] font-medium leading-[1.02] tracking-[-0.04em] text-[#F5F3EF] select-none"
+            className="st-heading-glow relative z-10 text-[clamp(2.35rem,6vw,4.9rem)] font-bold leading-[1.04] text-[#F5F0F0] select-none"
           >
-            Featured events
+            Featured <span className="st-crimson-word">events</span>
           </h2>
         </div>
 
@@ -259,7 +259,7 @@ export function FeaturedEventsSection() {
                   onMouseMove={(e) => handleCardMove(idx, e)}
                   onMouseLeave={() => handleCardLeave(idx)}
                   aria-label={`View details for ${event.title}`}
-                  className="poster-card group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[32px] border border-white/[0.18] bg-white/[0.06] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_20px_50px_rgba(0,0,0,0.45)] will-change-transform"
+                  className="poster-card group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[32px] border border-[#40141B] bg-[#111014] backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(245,240,240,0.08),0_22px_54px_rgba(0,0,0,0.68)] will-change-transform"
                 >
                   {/* Full-bleed atmospheric backdrop (scales smoothly on hover) */}
                   <div className="poster-card-media absolute inset-0">
@@ -339,7 +339,7 @@ export function FeaturedEventsSection() {
 
                   {/* Top Row: Sleek status pill + dim mono index */}
                   <div className="relative z-20 flex items-center justify-between gap-2 px-6 pt-5">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3 py-1 backdrop-blur-xl font-mono text-[9px] font-medium tracking-[0.2em] uppercase text-[#F5F3EF] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[#40141B] bg-[#080808]/80 px-3 py-1 backdrop-blur-xl font-mono text-[9px] font-medium tracking-[0.2em] uppercase text-[#F5F0F0] shadow-[inset_0_1px_0_rgba(245,240,240,0.08)]">
                       {event.isLive && (
                         <span
                           className="animate-hawkins-dot h-1.5 w-1.5 rounded-full bg-[#E50914] shadow-[0_0_8px_rgba(229,9,20,0.95)]"
@@ -361,27 +361,27 @@ export function FeaturedEventsSection() {
 
                   {/* Bottom Compact Typography inside Square Frame */}
                   <div className="relative z-20 px-6 pb-5">
-                    <p className="font-mono text-[10px] font-semibold tracking-[0.22em] uppercase text-[#FF4852]">
+                    <p className="font-mono text-[10px] font-semibold tracking-[0.22em] uppercase text-[#FF3030]">
                       {event.category}
                     </p>
 
-                    <h3 className="poster-card-title mt-1.5 line-clamp-2 font-display text-xl sm:text-[1.45rem] font-bold leading-[1.15] tracking-[0.01em] text-[#F5F3EF]">
+                    <h3 className="poster-card-title mt-1.5 line-clamp-2 font-display text-xl sm:text-[1.45rem] font-bold leading-[1.15] tracking-[0.015em] text-[#F5F0F0]">
                       {event.title}
                     </h3>
 
-                    <div className="mt-4 flex items-end justify-between gap-4 border-t border-white/10 pt-3.5">
+                    <div className="mt-4 flex items-end justify-between gap-4 border-t border-[#40141B] pt-3.5">
                       <div>
-                        <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/48">
+                        <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-[#A5A0A3]">
                           PRIZE POOL
                         </p>
-                        <p className="mt-0.5 font-mono text-sm sm:text-base font-semibold tracking-[0.06em] text-[#F5F3EF]">
+                        <p className="st-stat-glow mt-0.5 font-mono text-sm sm:text-base font-bold tracking-[0.06em]">
                           {event.prizePool}
                         </p>
                       </div>
 
                       <span
                         aria-hidden="true"
-                        className="poster-card-arrow inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] text-[#F5F3EF] backdrop-blur-md"
+                        className="poster-card-arrow inline-flex h-10 w-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full border border-[#40141B] bg-[#111014]/80 text-[#F5F0F0] backdrop-blur-md"
                       >
                         <ArrowRight className="poster-card-arrow-icon h-4 w-4" />
                       </span>

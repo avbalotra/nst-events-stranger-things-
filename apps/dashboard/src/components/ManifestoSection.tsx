@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { TendrilAccent } from "./TendrilAccent";
 
 const MANIFESTO_TEXT =
   "We host hackathons, cultural nights, sports, and campus stories all year long. Built by students, designed to be remembered.";
@@ -195,12 +196,14 @@ export function ManifestoSection() {
     <section
       ref={sectionRef}
       aria-label="Campus Manifesto"
-      className="relative scroll-mt-24 overflow-x-clip border-t border-white/10 pt-28 pb-16 md:pt-32 sm:pb-24"
+      className="relative scroll-mt-24 overflow-x-clip border-t border-[#40141B] pt-28 pb-16 md:pt-32 sm:pb-24"
       style={{
         background:
-          "linear-gradient(180deg, #101016 0%, #15101C 52%, #120D14 100%)",
+          "linear-gradient(180deg, #080808 0%, #111014 48%, #210B13 100%)",
       }}
     >
+      <TendrilAccent position="bottom-left" className="opacity-28" />
+      <TendrilAccent position="top-right" className="opacity-20" />
       {/* Soft fading radial crimson mist glow directly behind right lightning strike */}
       <div
         aria-hidden="true"
@@ -360,15 +363,15 @@ export function ManifestoSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12 items-end">
           {/* Left: Scroll-Illuminated Manifesto Statement */}
           <div className="lg:col-span-8">
-            <p className="mb-7 sm:mb-9 inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-white/58">
+            <p className="mb-7 sm:mb-9 inline-flex items-center gap-2.5 rounded-full border border-[#40141B] bg-[#111014]/75 px-4 py-1.5 backdrop-blur-xl font-mono text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-[#A5A0A3]">
               <span
                 aria-hidden="true"
-                className="animate-open-dot h-1.5 w-1.5 rounded-full bg-[#E50914] shadow-[0_0_8px_rgba(229,9,20,0.85)]"
+                className="animate-open-dot h-1.5 w-1.5 rounded-full bg-[#FF3030] shadow-[0_0_10px_rgba(255,48,48,0.95)]"
               />
               <span>MANIFESTO // 2027</span>
             </p>
 
-            <h2 className="text-[clamp(1.95rem,4.35vw,4rem)] font-medium leading-[1.1] tracking-[-0.03em] text-white max-w-[20ch] sm:max-w-[22ch]">
+            <h2 className="font-display text-[clamp(1.85rem,4vw,3.55rem)] font-semibold leading-[1.16] tracking-[0.015em] text-[#F5F0F0] max-w-[20ch] sm:max-w-[22ch]">
               {MANIFESTO_WORDS.map((word, idx) => {
                 const isLast = idx === MANIFESTO_WORDS.length - 1;
                 if (isLast) {
@@ -382,10 +385,10 @@ export function ManifestoSection() {
                       className="relative inline-block"
                     >
                       <span
-                        className="animate-neon-flicker font-display italic font-semibold tracking-[0.01em] text-[#FFE8E6]"
+                        className="animate-neon-flicker font-display italic font-bold tracking-[0.02em] text-[#FF3030]"
                         style={{
                           textShadow:
-                            "0 0 18px rgba(229, 9, 20, 0.72), 0 0 38px rgba(168, 15, 24, 0.45)",
+                            "0 0 18px rgba(255, 48, 48, 0.78), 0 0 40px rgba(178, 7, 16, 0.55)",
                         }}
                       >
                         {word}
@@ -395,11 +398,11 @@ export function ManifestoSection() {
                       <span
                         ref={underlineRef}
                         aria-hidden="true"
-                        className="pointer-events-none mt-1.5 block h-[2px] w-full origin-left rounded-full bg-gradient-to-r from-[#E50914] via-[#FF3B47] to-transparent will-change-transform"
+                        className="pointer-events-none mt-1.5 block h-[2px] w-full origin-left rounded-full bg-gradient-to-r from-[#E50914] via-[#FF3030] to-transparent will-change-transform"
                         style={{
                           opacity: 0.28,
                           transform: "scaleX(0)",
-                          boxShadow: "0 0 12px rgba(229, 9, 20, 0.72)",
+                          boxShadow: "0 0 12px rgba(255, 48, 48, 0.78)",
                         }}
                       />
                     </span>
@@ -422,17 +425,17 @@ export function ManifestoSection() {
             </h2>
           </div>
 
-          {/* Right: Borderless Stat Stack with Live Crimson Hairline Sweep */}
-          <div ref={statsRef} className="lg:col-span-4 border-t border-white/10">
+          {/* Right: Borderless Stat Stack with Glowing Crimson Numbers */}
+          <div ref={statsRef} className="lg:col-span-4 border-t border-[#40141B]">
             {MANIFESTO_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="stat-row group relative flex items-baseline justify-between gap-4 border-b border-white/10 py-5 overflow-hidden"
+                className="stat-row group relative flex items-baseline justify-between gap-4 border-b border-[#40141B] py-5 overflow-hidden"
               >
-                <span className="stat-row-number font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F5F3EF]">
+                <span className="stat-row-number st-stat-glow font-display text-3xl sm:text-4xl font-bold tracking-[-0.01em]">
                   <CountUpStat stat={stat} active={statsActive} />
                 </span>
-                <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-white/55 text-right">
+                <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#A5A0A3] text-right">
                   {stat.label}
                 </span>
                 <span
@@ -440,8 +443,8 @@ export function ManifestoSection() {
                   className="stat-row-line pointer-events-none absolute inset-x-0 bottom-0 h-px"
                   style={{
                     background:
-                      "linear-gradient(90deg, transparent 0%, #E50914 42%, #FF7870 54%, transparent 100%)",
-                    boxShadow: "0 0 10px rgba(229, 9, 20, 0.75)",
+                      "linear-gradient(90deg, transparent 0%, #E50914 42%, #FF3030 54%, transparent 100%)",
+                    boxShadow: "0 0 12px rgba(255, 48, 48, 0.85)",
                   }}
                 />
               </div>

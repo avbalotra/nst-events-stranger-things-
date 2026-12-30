@@ -57,7 +57,7 @@ export function StickyEntryCard({ event }: StickyEntryCardProps) {
       <div
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
-        className="relative z-10 overflow-hidden rounded-[28px] border border-red-500/30 bg-white/[0.07] backdrop-blur-2xl text-[#F5F3EF] shadow-[0_24px_60px_rgba(229,9,20,0.18),inset_0_1px_0_rgba(255,255,255,0.2)]"
+        className="relative z-10 overflow-hidden rounded-[28px] border border-[#40141B] bg-[#111014]/94 backdrop-blur-2xl text-[#F5F0F0] shadow-[0_26px_64px_rgba(0,0,0,0.72),0_0_28px_rgba(229,9,20,0.16),inset_0_1px_0_rgba(245,240,240,0.08)]"
       >
         {/* Mouse-tracking specular glare */}
         <div
@@ -78,39 +78,39 @@ export function StickyEntryCard({ event }: StickyEntryCardProps) {
 
         <div className="relative z-10 p-6 sm:p-7">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-white/60">
+            <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#A5A0A3]">
               ENTRY FEE
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10px] tracking-[0.18em] uppercase text-white/90">
-              <span className="animate-open-dot h-1.5 w-1.5 rounded-full bg-[#E50914]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#40141B] bg-[#210B13]/85 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[#F5F0F0]">
+              <span className="animate-open-dot h-1.5 w-1.5 rounded-full bg-[#FF3030]" />
               {event.isLive ? "OPEN" : "UPCOMING"}
             </span>
           </div>
 
-          <p className="mt-2.5 font-mono text-2xl font-bold text-white">
+          <p className="st-stat-glow mt-2.5 font-mono text-2xl font-bold">
             {event.entryFee}
           </p>
-          <p className="mt-1.5 font-mono text-[11px] tracking-[0.16em] uppercase text-[#FF6B73]">
-            DEADLINE: {event.deadline}
+          <p className="mt-1.5 font-mono text-[11px] tracking-[0.16em] uppercase text-[#A5A0A3]">
+            DEADLINE: <span className="text-[#F5F0F0]">{event.deadline}</span>
           </p>
 
           <div className="mt-6">
             <EventRegisterButton eventTitle={event.title} />
           </div>
 
-          <dl className="mt-6 divide-y divide-white/10 border-t border-white/10">
+          <dl className="mt-6 divide-y divide-[#40141B] border-t border-[#40141B]">
             {summaryRows.map(({ icon: Icon, label, value, highlight }) => (
               <div
                 key={label}
                 className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
               >
-                <dt className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-white/55 shrink-0">
-                  <Icon className="h-3.5 w-3.5 text-[#FF4852]" />
+                <dt className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[#A5A0A3] shrink-0">
+                  <Icon className="h-3.5 w-3.5 text-[#FF3030]" />
                   {label}
                 </dt>
                 <dd
                   className={`font-mono text-xs sm:text-right ${
-                    highlight ? "text-sm font-bold text-[#FF5A63]" : "text-white/90"
+                    highlight ? "st-stat-glow text-sm font-bold" : "text-[#F5F0F0]"
                   }`}
                 >
                   {value}

@@ -32,7 +32,7 @@ export function EventsCatalogClient() {
     <div>
       {/* Filter Pills */}
       <div
-        className="flex flex-wrap gap-2 border-b border-white/12 pb-8"
+        className="flex flex-wrap gap-2 border-b border-[#40141B] pb-8"
         role="tablist"
         aria-label="Filter events by category"
       >
@@ -45,10 +45,10 @@ export function EventsCatalogClient() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setSelectedCategory(category)}
-              className={`min-h-[40px] rounded-full border px-4 py-2 font-mono text-[10px] font-medium tracking-[0.2em] uppercase transition-colors cursor-pointer ${
+              className={`min-h-[40px] rounded-full border px-4 py-2 font-mono text-[10px] font-medium tracking-[0.2em] uppercase transition-all duration-250 cursor-pointer ${
                 isActive
-                  ? "border-[#F5F3EF] bg-[#F5F3EF] text-[#060606]"
-                  : "border-white/15 bg-white/[0.04] text-white/70 hover-btn-glass"
+                  ? "border-[#FF3030] bg-gradient-to-b from-[#E50914] to-[#B20710] text-[#F5F0F0] shadow-[0_0_20px_rgba(229,9,20,0.42)]"
+                  : "border-[#40141B] bg-[#111014] text-[#A5A0A3] hover-btn-glass"
               }`}
             >
               {category}
@@ -64,17 +64,17 @@ export function EventsCatalogClient() {
             key={event.slug}
             className="glass-card hover-card-lift hover-arrow-group group flex flex-col overflow-hidden rounded-3xl p-3"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#0B0A0E]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#080808]">
               <EventArtwork
                 artworkKey={event.artworkKey}
                 className="hover-image-zoom"
               />
               <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                <span className="rounded-full border border-white/15 bg-[#060606]/72 px-3 py-1 font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#F5F3EF] backdrop-blur-md">
+                <span className="rounded-full border border-[#40141B] bg-[#080808]/80 px-3 py-1 font-mono text-[10px] font-medium tracking-[0.2em] uppercase text-[#F5F0F0] backdrop-blur-md">
                   {event.mode}
                 </span>
                 {event.isLive && (
-                  <span className="rounded-full border border-white/15 bg-[#B8101A]/88 px-3 py-1 font-mono text-[10px] font-medium tracking-[0.18em] uppercase text-[#F5F3EF] backdrop-blur-md">
+                  <span className="rounded-full border border-[#FF3030]/45 bg-[#B20710]/90 px-3 py-1 font-mono text-[10px] font-medium tracking-[0.18em] uppercase text-[#F5F0F0] backdrop-blur-md shadow-[0_0_12px_rgba(229,9,20,0.45)]">
                     OPEN
                   </span>
                 )}
@@ -83,29 +83,29 @@ export function EventsCatalogClient() {
 
             <div className="flex flex-1 flex-col p-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/48">
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#FF3030]">
                   {event.category}
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/40">
+                <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#A5A0A3]">
                   {event.month}
                 </span>
               </div>
 
-              <h2 className="mt-2 text-xl font-medium tracking-[-0.02em] leading-snug text-[#F5F3EF]">
+              <h2 className="mt-2 font-display text-xl font-bold tracking-[0.015em] leading-snug text-[#F5F0F0]">
                 {event.title}
               </h2>
 
-              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/58">
+              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#A5A0A3]">
                 {event.shortDescription}
               </p>
 
               <div className="mt-auto pt-5">
-                <div className="flex items-end justify-between gap-4 border-t border-white/10 pt-4">
+                <div className="flex items-end justify-between gap-4 border-t border-[#40141B] pt-4">
                   <div>
-                    <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/42">
+                    <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-[#A5A0A3]">
                       PRIZE POOL
                     </p>
-                    <p className="mt-0.5 font-mono text-base font-medium text-[#F5F3EF]">
+                    <p className="st-stat-glow mt-0.5 font-mono text-base font-bold">
                       {event.prizePool}
                     </p>
                   </div>
@@ -113,7 +113,7 @@ export function EventsCatalogClient() {
                   <Link
                     href={`/events/${event.slug}`}
                     aria-label={`View details for ${event.title}`}
-                    className="hover-square-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/18 bg-white/[0.06] text-[#F5F3EF]"
+                    className="hover-square-btn inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#40141B] bg-[#080808]/75 text-[#F5F0F0]"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </Link>
